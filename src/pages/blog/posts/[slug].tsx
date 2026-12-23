@@ -87,7 +87,7 @@ export async function getStaticProps({ params }: any) {
       post,
       recentPosts,
     },
-    revalidate: 10,
+    revalidate: 3000,
   };
 }
 
