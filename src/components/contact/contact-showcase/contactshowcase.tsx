@@ -1,12 +1,14 @@
 import React from "react";
+import { useSite } from "@/content/site-context";
 import styles from "./contactshowcase.module.scss";
 import SocialMedia from "./socialmedia";
 function Contactshowcase() {
+  const site = useSite();
   return (
     <aside className={styles.container}>
-      <h2>Available here too</h2>
+      <h2>{site["contact.socialTitle"]}</h2>
       <SocialMedia showNames />
-      <p>Looking forward to hearing from you.</p>
+      {site["contact.socialNote"] && <p>{site["contact.socialNote"]}</p>}
     </aside>
   );
 }

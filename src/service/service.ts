@@ -1,8 +1,8 @@
-import { gql, GraphQLClient } from "graphql-request";
+import { gql } from "graphql-request";
 import { ProductTypes } from "@/components/store/ProductTypes";
-const graphcms = new GraphQLClient(
-  "https://api-ap-south-1.hygraph.com/v2/clefu7dgi02r601up2w9175vf/master"
-);
+import { mergeContent, SiteContent } from "@/content/site-content";
+import { hygraph, isNotSetUp } from "@/server/hygraph";
+
 const ALL_QUERY = gql`
   {
     posts(orderBy: date_DESC) {
@@ -36,17 +36,18 @@ const ALL_QUERY = gql`
   }
 `;
 export const getAllPosts = async () => {
-  const { posts } = await graphcms.request(ALL_QUERY);
+  const { posts } = await hygraph(ALL_QUERY);
   return posts;
 };
 
-const PRODUCTS_QUERY = gql`
+const productsQuery = (fields: string) => gql`
   {
     products(orderBy: createdAt_DESC, first: 100) {
       id
       title
       affiliateLink
       description
+      ${fields}
       price
       image {
         url
@@ -56,19 +57,31 @@ const PRODUCTS_QUERY = gql`
   }
 `;
 export const getProducts = async (): Promise<ProductTypes[]> => {
+  let products: ProductTypes[];
   try {
-    const { products } = await graphcms.request<{ products: ProductTypes[] }>(
-      PRODUCTS_QUERY
-    );
-    // Only real web addresses may become links.
-    return products.filter((p) => /^https?:\/\//i.test(p.affiliateLink));
-  } catch (error: any) {
-    // The shop is simply empty until the Product model exists in Hygraph
-    // (see scripts/create-product-model.mjs). Any other failure is a real one.
-    const isModelMissing = error?.response?.errors?.some((e: any) =>
-      e.message?.includes("field 'products' is not defined")
-    );
-    if (isModelMissing) return [];
-    throw error;
+    ({ products } = await hygraph(productsQuery("details")));
+  } catch (error) {
+    if (!isNotSetUp(error, "details")) throw error;
+    ({ products } = await hygraph(productsQuery("")));
+  }
+  // Only real web addresses may become links.
+  return products.filter((p) => /^https?:\/\//i.test(p.affiliateLink));
+};
+
+const SITE_QUERY = gql`
+  {
+    siteContent(where: { key: "site" }) {
+      data
+    }
+  }
+`;
+/** Page text: what was changed on the admin page, on top of the defaults. */
+export const getSiteContent = async (): Promise<SiteContent> => {
+  try {
+    const { siteContent } = await hygraph(SITE_QUERY);
+    return mergeContent(siteContent?.data);
+  } catch (error) {
+    if (!isNotSetUp(error, "siteContent")) throw error;
+    return mergeContent(null);
   }
 };

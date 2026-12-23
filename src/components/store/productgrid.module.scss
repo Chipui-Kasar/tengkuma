@@ -88,3 +88,53 @@
   font-weight: 600;
   transition: background-color 0.2s var(--ease);
 }
+
+/* Cards and details sit in separate rows shared by the whole grid, so opening
+   one product's details doesn't stretch the cards next to it */
+.item {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.5rem;
+  min-width: 0;
+}
+
+.details {
+  font-size: 1rem;
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    color: var(--muted);
+    font-weight: 600;
+    cursor: pointer;
+
+    &::after {
+      content: "+";
+      margin-left: auto;
+      font-size: 1.25rem;
+    }
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  &[open] summary::after {
+    content: "–";
+  }
+
+  ul {
+    padding: 0 1rem 0.75rem;
+    list-style: none;
+  }
+
+  li {
+    padding-block: 0.4rem;
+    border-top: 1px solid var(--line);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}

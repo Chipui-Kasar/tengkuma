@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { ExternalIcon } from "@/components/icons/icons";
+import { useSite } from "@/content/site-context";
 import styles from "./contactform.module.scss";
 
-// WhatsApp needs the full international number: country code first, digits only.
-const WHATSAPP_NUMBER = "918264163783";
-
 function Contactform() {
+  const site = useSite();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -22,7 +21,7 @@ function Contactform() {
       `Message: ${message}`,
     ].join("\n");
     window.open(
-      `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
+      `https://api.whatsapp.com/send?phone=${site["contact.whatsapp"]}&text=${encodeURIComponent(
         text
       )}`,
       "_blank",
@@ -95,9 +94,9 @@ function Contactform() {
       </div>
       <div className={`${styles.submit} ${styles.wide}`}>
         <button type="submit" className="btn">
-          Send on WhatsApp <ExternalIcon />
+          {site["contact.button"]} <ExternalIcon />
         </button>
-        <p>Opens WhatsApp with your message ready to send.</p>
+        {site["contact.buttonNote"] && <p>{site["contact.buttonNote"]}</p>}
       </div>
     </form>
   );

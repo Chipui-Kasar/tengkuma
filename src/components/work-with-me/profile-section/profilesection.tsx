@@ -1,17 +1,17 @@
 import Image from "next/image";
 import React from "react";
+import { useSite } from "@/content/site-context";
 import styles from "./profilesection.module.scss";
 
 function Profilesection() {
+  const site = useSite();
   return (
     <section className={`wrap ${styles.container}`}>
       <h1 className={styles.profile_title}>
-        <span className="display">
-          Shop from your favourite site and order with my account!
-        </span>
-        <span className={styles.offer}>
-          Get unlimited cashback / Get the product at a lower price
-        </span>
+        <span className="display">{site["work.title"]}</span>
+        {site["work.offer"] && (
+          <span className={styles.offer}>{site["work.offer"]}</span>
+        )}
       </h1>
       <div className={styles.profile_image}>
         <Image

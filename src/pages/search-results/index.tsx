@@ -1,4 +1,10 @@
 import React from "react";
+import { getSiteContent } from "@/service/service";
+
+export const getStaticProps = async () => ({
+  props: { site: await getSiteContent() },
+  revalidate: 3000,
+});
 
 function SearchResult() {
   return (

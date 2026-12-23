@@ -1,19 +1,25 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useSite } from "@/content/site-context";
 import ThemeToggle from "../theme-toggle/themetoggle";
 import styles from "./navigation.module.scss";
 
-export const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/store", label: "Shop" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-];
+export const useNavLinks = () => {
+  const site = useSite();
+  return [
+    { href: "/", label: site["nav.home"] },
+    { href: "/store", label: site["nav.shop"] },
+    { href: "/blog", label: site["nav.blog"] },
+    { href: "/contact", label: site["nav.contact"] },
+  ].filter(({ label }) => label);
+};
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { pathname } = useRouter();
+  const site = useSite();
+  const navLinks = useNavLinks();
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -40,7 +46,7 @@ const Navigation = () => {
           onClick={() => setIsMenuOpen(false)}
         >
           <span className={styles.badge} aria-hidden="true" />
-          <span className={`display ${styles.name}`}>Tengkuma</span>
+          <span className={`display ${styles.name}`}>{site["site.name"]}</span>
         </Link>
 
         <nav
@@ -49,7 +55,7 @@ const Navigation = () => {
           className={`${styles.menu} ${isMenuOpen ? styles.open : ""}`}
         >
           <ul>
-            {NAV_LINKS.map(({ href, label }) => (
+            {navLinks.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}

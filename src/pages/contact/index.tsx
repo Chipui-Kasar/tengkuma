@@ -2,26 +2,29 @@ import Contactform from "@/components/contact/contact-form/contactform";
 import Contactshowcase from "@/components/contact/contact-showcase/contactshowcase";
 import Head from "next/head";
 import React from "react";
+import { useSite } from "@/content/site-context";
+import { getSiteContent } from "@/service/service";
 import styles from "./contact.module.scss";
+
+export const getStaticProps = async () => ({
+  props: { site: await getSiteContent() },
+  revalidate: 3000,
+});
+
 function Contact() {
+  const site = useSite();
   return (
     <>
       <Head>
-        <title>Contact</title>
-        <meta
-          name="description"
-          content="Get in touch with our team for any inquiries or feedback. Our contact form is available 24/7 and we'll get back to you as soon as possible. Iwui Tengkuma"
-        />
+        <title>{site["contact.seoTitle"]}</title>
+        <meta name="description" content={site["contact.seoDescription"]} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-          name="keywords"
-          content="Iwui Tengkuma, Chipui Kasar, Chipui, Iwui Tengkuma Chipui, Latest technology, Sharepoint, Artificial Intelligence, SharePoint Online, Reactjs, Nextjs, How to,"
-        />
+        <meta name="keywords" content={site["contact.seoKeywords"]} />
         {/* Open Graph meta tags */}
-        <meta property="og:title" content="Contact" />
+        <meta property="og:title" content={site["contact.seoTitle"]} />
         <meta
           property="og:description"
-          content="Get in touch with our team for any inquiries or feedback. Our contact form is available 24/7 and we'll get back to you as soon as possible. Iwui Tengkuma"
+          content={site["contact.seoDescription"]}
         />
         <meta
           property="og:image"
@@ -38,7 +41,7 @@ function Contact() {
         <meta name="twitter:creator" content="@chipuikasar" />
       </Head>
       <main className={`wrap ${styles.container}`}>
-        <h1 className="display">Contact me here</h1>
+        <h1 className="display">{site["contact.title"]}</h1>
         <div className={styles.columns}>
           <Contactform />
           <Contactshowcase />

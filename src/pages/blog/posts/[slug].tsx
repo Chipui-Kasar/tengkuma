@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { GraphQLClient, gql } from "graphql-request";
+import { gql } from "graphql-request";
 import Link from "next/link";
 import styles from "./slug.module.scss";
 import { formatDate, getReadingTime } from "@/functions/common-function";
@@ -10,10 +10,9 @@ import { getTopic } from "@/functions/topics";
 import { RWebShare } from "react-web-share";
 import Head from "next/head";
 import Image from "next/image";
+import { hygraph } from "@/server/hygraph";
+import { getSiteContent } from "@/service/service";
 
-const graphcms = new GraphQLClient(
-  "https://api-ap-south-1.hygraph.com/v2/clefu7dgi02r601up2w9175vf/master"
-);
 const QUERY = gql`
   query Post($slug: String!) {
     post(where: { slug: $slug }) {
@@ -78,12 +77,14 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }: any) {
   const slug = params.slug;
-  const { post, recentPosts } = await graphcms.request(QUERY, { slug });
+  const { post, recentPosts } = await hygraph(QUERY, { slug });
   if (!post) {
     return { notFound: true, revalidate: 3000 };
   }
+  const site = await getSiteContent();
   return {
     props: {
+      site,
       post,
       recentPosts,
     },
@@ -148,7 +149,7 @@ export const Articles = ({ post, recentPosts }: any) => {
         <meta property="og:type" content="website" />
 
         {/* Author information */}
-        <meta name="author" content={post.author.name} />
+        <meta name="author" content={post.author?.name} />
         <meta name="twitter:creator" content="@chipuikasar" />
       </Head>
       <main>

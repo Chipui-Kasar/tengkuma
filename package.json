@@ -25,6 +25,11 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-web-share": "^2.0.2",
+    "roosterjs-content-model-api": "9.63.0",
+    "roosterjs-content-model-core": "9.63.0",
+    "roosterjs-content-model-dom": "9.63.0",
+    "roosterjs-content-model-plugins": "9.63.0",
+    "roosterjs-content-model-types": "9.63.0",
     "sass": "^1.85.1",
     "typescript": "^5.7.3"
   }

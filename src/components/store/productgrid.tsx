@@ -7,14 +7,21 @@ import { ProductTypes } from "./ProductTypes";
 const formatPrice = (price: number) =>
   "₹" + price.toLocaleString("en-IN", { maximumFractionDigits: 0 });
 
+const toLines = (details?: string | null) =>
+  (details ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
 const isFlipkart = (link: string) => /flipkart\.com|fkrt\./i.test(link);
 
 const ProductGrid = ({ data }: { data: ProductTypes[] }) => (
   <ul className={styles.grid}>
     {data.map((product) => {
       const photo = product.image?.url || product.imageUrl;
+      const details = toLines(product.details);
       return (
-        <li key={product.id}>
+        <li key={product.id} className={styles.item}>
           <a
             href={product.affiliateLink}
             target="_blank"
@@ -51,6 +58,19 @@ const ProductGrid = ({ data }: { data: ProductTypes[] }) => (
             </div>
             <span className="sr-only">(opens in a new tab)</span>
           </a>
+          {details.length > 0 && (
+            <details className={styles.details}>
+              <summary>
+                Product details
+                <span className="sr-only"> for {product.title}</span>
+              </summary>
+              <ul>
+                {details.map((line, i) => (
+                  <li key={i}>{line}</li>
+                ))}
+              </ul>
+            </details>
+          )}
         </li>
       );
     })}

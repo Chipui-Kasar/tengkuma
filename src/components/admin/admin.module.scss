@@ -1,0 +1,700 @@
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.5rem;
+    padding-block: 0.4rem;
+  }
+
+  nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-weight: 600;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &[aria-current="page"] {
+      background: var(--sunken);
+      color: var(--text);
+    }
+  }
+}
+
+.brand {
+  font-size: 1.5rem;
+}
+
+.header_actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+
+  > a,
+  > button:not([aria-label]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 1rem;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+}
+
+/* On a phone the menu gets its own line and scrolls away with the page */
+@media (max-width: 640px) {
+  .header {
+    position: static;
+
+    nav {
+      order: 1;
+      flex-basis: 100%;
+      margin-inline: -0.9rem;
+    }
+  }
+}
+
+/* ---------- Page ---------- */
+.main {
+  padding-block: 2rem 6rem;
+}
+
+.panel_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin-right: auto;
+    font-size: 2rem;
+    font-stretch: 88%;
+    font-weight: 750;
+  }
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-content: start;
+  min-width: 0;
+
+  h2 {
+    font-size: 1.375rem;
+    font-stretch: 88%;
+  }
+}
+
+.hint {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.empty {
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.notice {
+  color: var(--text);
+  font-weight: 550;
+
+  &:empty {
+    display: none;
+  }
+
+  .panel > & {
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+}
+
+.error {
+  color: var(--accent-text);
+}
+
+/* ---------- Buttons ---------- */
+.quiet,
+.danger {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.danger {
+  color: var(--accent-text);
+}
+
+.panel button:disabled,
+.login button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* Stays in view, so saving never needs a scroll to the end of a long form */
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 2rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+
+  > .row_actions:last-child,
+  > .danger:last-child {
+    margin-left: auto;
+  }
+
+  .notice {
+    flex: 1 1 14rem;
+  }
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  min-width: 0;
+
+  label,
+  .label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  textarea {
+    display: block;
+    line-height: 1.5;
+    resize: vertical;
+  }
+}
+
+.text_field .quiet {
+  min-height: 2.25rem;
+  font-size: 0.9375rem;
+}
+
+.more summary {
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Lists of products and posts ---------- */
+.add_link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  .field {
+    flex: 1 1 20rem;
+  }
+
+  @media (min-width: 640px) {
+    > button {
+      margin-top: 1.95rem;
+    }
+  }
+}
+
+.rows {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  list-style: none;
+
+  &:empty {
+    display: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.thumb {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.row_text {
+  flex: 1 1 9rem;
+  min-width: 0;
+
+  strong {
+    display: block;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  > span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+}
+
+.row_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.9375rem;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.4em;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+
+  &.live::before {
+    border-color: #2c8a52;
+    background: #2c8a52;
+  }
+
+  &.changed::before {
+    border-color: #c07a12;
+    background: #c07a12;
+  }
+}
+
+/* ---------- Editing a product ---------- */
+.product_form,
+.page_text,
+.post_form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.picture,
+.cover {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: #525c69;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.picture {
+  aspect-ratio: 1;
+  max-width: 20rem;
+  max-height: 20rem;
+}
+
+.cover {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Page text ---------- */
+.page_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.9rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--muted);
+    font-weight: 600;
+    text-align: left;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &[aria-current] {
+      background: var(--sunken);
+      color: var(--text);
+    }
+  }
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+
+@media (min-width: 860px) {
+  .product_form {
+    grid-template-columns: 20rem minmax(0, 42rem);
+  }
+
+  .page_text {
+    grid-template-columns: 15rem minmax(0, 42rem);
+  }
+
+  .page_list {
+    position: sticky;
+    top: 5.5rem;
+    flex-direction: column;
+    align-self: start;
+  }
+}
+
+@media (min-width: 1080px) {
+  .post_form {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+/* ---------- Text editor ---------- */
+.editor {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  &:has(.writing:focus-visible) {
+    border-color: var(--accent-text);
+    box-shadow: 0 0 0 1px var(--accent-text);
+  }
+}
+
+.toolbar {
+  position: sticky;
+  top: 3.6rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+
+  button,
+  select {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding-inline: 0.6rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9375rem;
+
+    &:hover {
+      background: var(--sunken);
+    }
+  }
+
+  select {
+    border-color: var(--line);
+    background: var(--surface);
+  }
+
+  button[aria-pressed="true"] {
+    border-color: var(--text);
+    background: var(--sunken);
+  }
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* One line that scrolls sideways, so the keyboard leaves room for the text */
+@media (max-width: 640px) {
+  .toolbar {
+    top: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+
+    select,
+    button {
+      flex: none;
+      min-height: 2.75rem;
+      white-space: nowrap;
+    }
+  }
+
+  .group {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+}
+
+.writing {
+  min-height: 26rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem) 3rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+
+  /* The frame around the whole editor shows the focus instead */
+  &:focus-visible {
+    outline: none;
+  }
+
+  p,
+  ul,
+  ol,
+  pre,
+  table,
+  blockquote {
+    margin-block: 0.9rem !important;
+  }
+
+  li > *,
+  li p,
+  li ul,
+  li ol,
+  td > *,
+  th > * {
+    margin-block: 0.25rem !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-block: 1.4rem 0.5rem !important;
+    line-height: 1.2;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.6rem;
+  }
+
+  a {
+    color: var(--accent-text) !important;
+    text-decoration: underline;
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--sunken);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  pre {
+    padding: 1rem;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+
+    /* The site shows code in one colour, so the editor does the same */
+    * {
+      margin: 0 !important;
+      padding: 0;
+      background: none !important;
+      color: inherit !important;
+      font-family: inherit !important;
+    }
+  }
+
+  blockquote {
+    margin-inline: 0 !important;
+    padding-left: 1rem !important;
+    border-left: 3px solid var(--accent) !important;
+    color: var(--muted) !important;
+  }
+
+  img {
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  table {
+    border-collapse: collapse !important;
+  }
+
+  th,
+  td {
+    min-width: 5rem;
+    padding: 0.4rem 0.6rem !important;
+    border: 1px solid var(--line-strong) !important;
+    background: none !important;
+    color: var(--text) !important;
+    text-align: left;
+  }
+
+  th {
+    background: var(--sunken) !important;
+  }
+
+  /* Coloured blocks, named in rich-text.tsx. The hue comes from the post. */
+  [id^="box-"] {
+    margin-block: 0.6rem;
+    padding-left: 0.75rem;
+    border-left: 4px solid var(--box, var(--line-strong));
+  }
+
+  [id^="box-yellow-"] {
+    --box: #d8b400;
+  }
+
+  [id^="box-green-"] {
+    --box: #12b012;
+  }
+
+  [id^="box-lightgreen-"] {
+    --box: #228b22;
+  }
+
+  [id^="box-darkgreen-"] {
+    --box: #006400;
+  }
+
+  [id^="box-lightblue-"] {
+    --box: #6fb7d0;
+  }
+
+  [id^="box-lightsalmon-"] {
+    --box: #ffa07a;
+  }
+
+  [id^="box-red-"] {
+    --box: #e02020;
+  }
+
+  /* Blank gaps between parts of a post */
+  [id^="box-space-"],
+  [id^="box-break-"] {
+    border-left-style: dotted;
+    background: var(--sunken);
+  }
+}
+
+/* ---------- Sign in ---------- */
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.25rem;
+
+  > * {
+    display: grid;
+    gap: 1.25rem;
+    width: min(100%, 24rem);
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+}
