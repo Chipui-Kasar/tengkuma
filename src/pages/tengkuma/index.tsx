@@ -3,7 +3,6 @@ import Profilefooter from "@/components/work-with-me/profile-footer/profilefoote
 import Profilesection from "@/components/work-with-me/profile-section/profilesection";
 import Head from "next/head";
 import React from "react";
-import styles from "./work.module.scss";
 function Work() {
   return (
     <>
@@ -38,11 +37,11 @@ function Work() {
         <meta name="author" content="Chipui Kasar" />
         <meta name="twitter:creator" content="@chipuikasar" />
       </Head>
-      <div className={styles.work_container}>
+      <main>
         <Profilesection />
         {/* <Profilecontact /> */}
         <Profilefooter />
-      </div>
+      </main>
     </>
   );
 }

@@ -1,32 +1,39 @@
 .container {
-  background-color: rgb(230, 240, 255);
-  height: 500px;
-  color: #000;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.inner {
   display: flex;
-  flex-direction: column;
-  place-content: center;
-  place-items: center;
-  font: normal normal bold 71px montserrat, sans-serif;
-  .title {
-    color: darkslategray;
-    text-align: center;
-    letter-spacing: normal;
-    line-height: normal;
-    font-size: calc(11px + 3vw);
-    margin-bottom: 20px;
-    // font: normal normal bold 38px/1.4em montserrat, sans-serif;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+
+  h2 {
+    font-size: clamp(2.75rem, 7vw, 5.75rem);
   }
-  button {
-    background-color: rgb(178 54 61);
-    border: none;
-    border-radius: 3px;
-    color: #ffffff;
-    cursor: pointer;
-    padding: 10px 20px;
-    transition: background-color 0.3s ease;
-    &:hover {
-      color: darkslategray;
-      background-color: #66666672;
-    }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius);
+  background: var(--on-accent);
+  color: #14181f;
+  font-size: 1.125rem;
+  font-weight: 600;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+
+  &:hover {
+    background: #14181f;
+    color: var(--on-accent);
+  }
+
+  &:focus-visible {
+    outline-color: var(--on-accent);
   }
 }

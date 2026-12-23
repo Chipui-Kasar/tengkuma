@@ -1,81 +1,84 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import styles from "./Navigation.module.css";
-import Image from "next/image";
+import { useRouter } from "next/router";
+import ThemeToggle from "../theme-toggle/themetoggle";
+import styles from "./navigation.module.scss";
+
+export const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/store", label: "Shop" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+];
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { pathname } = useRouter();
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMenuOpen]);
 
-  const closeMenu = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-    setIsMenuOpen(false);
-  };
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <nav className={styles.nav}>
-      <div className={styles.logo}>
-        <Link href="/">
-          <Image
-            src={"/logo.png"}
-            width={300}
-            height={300}
-            alt="Iwui Tengkuma"
-          />
+    <header className={styles.header}>
+      <div className={`wrap ${styles.bar}`}>
+        <Link
+          href="/"
+          className={styles.brand}
+          onClick={() => setIsMenuOpen(false)}
+        >
+          <span className={styles.badge} aria-hidden="true" />
+          <span className={`display ${styles.name}`}>Tengkuma</span>
         </Link>
-      </div>
-      {/* <form>
-        <input
-          type="text"
-          id="search"
-          name="search"
-          placeholder="Search"
-          style={{ padding: "10px", borderRadius: "3px", border: "none" }}
-        />
-      </form> */}
-      <div
-        className={`${styles.hamburger} ${isMenuOpen ? styles.active : ""}`}
-        onClick={toggleMenu}
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
 
-      <ul className={`${styles.menu} ${isMenuOpen ? styles.active : ""}`}>
-        <li>
-          <Link href="/" onClick={closeMenu}>
-            Home
-          </Link>
-        </li>
-        {/* <li>
-          <Link href="/tengkuma" onClick={closeMenu}>
-            Tengkuma
-          </Link>
-        </li> */}
-        <li>
-          <Link href="/store" onClick={closeMenu}>
-            Phones
-          </Link>
-        </li>
-        <li>
-          <Link href="/blog" onClick={closeMenu}>
-            Blog
-          </Link>
-        </li>
-        <li>
-          <Link href="/contact" onClick={closeMenu}>
-            Contact
-          </Link>
-        </li>
-      </ul>
-    </nav>
+        <nav
+          id="site-menu"
+          aria-label="Main"
+          className={`${styles.menu} ${isMenuOpen ? styles.open : ""}`}
+        >
+          <ul>
+            {NAV_LINKS.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={isActive(href) ? "page" : undefined}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className={styles.actions}>
+          <ThemeToggle />
+          <button
+            type="button"
+            className={`${styles.hamburger} ${isMenuOpen ? styles.active : ""}`}
+            aria-expanded={isMenuOpen}
+            aria-controls="site-menu"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+    </header>
   );
 };
 

@@ -1,23 +1,8 @@
 .blog_container {
-  display: flex;
-  flex-direction: column;
-  padding: 2rem;
-  min-height: 90vh;
-  background-color: #fff;
-  nav {
-    margin-top: 30px;
-    display: flex;
-    place-content: center;
-    flex-direction: row;
-    place-items: center;
-    justify-content: space-between;
-    h2 {
-      color: #000;
-      transition: all 0.3s ease-in-out;
-      &:hover {
-        color: darkslategray;
-        cursor: pointer;
-      }
-    }
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--section);
+
+  h1 {
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-size: clamp(3rem, 8vw, 6.5rem);
   }
 }

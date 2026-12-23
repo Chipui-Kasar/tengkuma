@@ -1,0 +1,30 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  transition: border-color 0.2s var(--ease);
+
+  &:hover {
+    border-color: var(--text);
+  }
+
+  span {
+    display: grid;
+  }
+}
+
+.sun {
+  :global([data-theme="light"]) & {
+    display: none !important;
+  }
+}
+
+.moon {
+  :global([data-theme="dark"]) & {
+    display: none !important;
+  }
+}

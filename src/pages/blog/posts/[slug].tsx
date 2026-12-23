@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { GraphQLClient, gql } from "graphql-request";
 import Link from "next/link";
 import styles from "./slug.module.scss";
 import { formatDate, getReadingTime } from "@/functions/common-function";
 import BlogCard from "@/components/blog/blog-cards/BlogCard";
-import { getRecentPosts } from "@/service/service";
+import { ArrowLeft, ShareIcon } from "@/components/icons/icons";
+import { prepareArticle } from "@/functions/article";
+import { getTopic } from "@/functions/topics";
 import { RWebShare } from "react-web-share";
 import Head from "next/head";
 import Image from "next/image";
 
-let url: any;
 const graphcms = new GraphQLClient(
   "https://api-ap-south-1.hygraph.com/v2/clefu7dgi02r601up2w9175vf/master"
 );
@@ -23,6 +24,8 @@ const QUERY = gql`
       date
       coverImage {
         url
+        width
+        height
       }
       seo {
         image {
@@ -44,12 +47,22 @@ const QUERY = gql`
         html
       }
     }
-  }
-`;
-const SLUGLIST = gql`
-  {
-    posts {
+    recentPosts: posts(
+      orderBy: date_DESC
+      first: 3
+      where: { slug_not: $slug }
+    ) {
+      id
+      title
       slug
+      excerpt
+      date
+      coverImage {
+        url
+        width
+        height
+      }
+      tags
     }
   }
 `;
@@ -65,32 +78,55 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }: any) {
   const slug = params.slug;
-  const data = await graphcms.request(QUERY, { slug });
-  const post = data.post; // Fixed - accessing the first element of the array
-  post.key = post.id;
+  const { post, recentPosts } = await graphcms.request(QUERY, { slug });
+  if (!post) {
+    return { notFound: true, revalidate: 10 };
+  }
   return {
     props: {
       post,
+      recentPosts,
     },
     revalidate: 10,
   };
 }
 
-export const Articles = ({ post }: any) => {
-  const [recentPosts, setrecentPosts] = useState([]);
-  useEffect(() => {
-    url = window.location.origin;
-    getPosts();
-  }, []);
-  const getPosts = async () => {
-    const recentPosts: any = await getRecentPosts();
-    setrecentPosts(recentPosts);
-  };
+const handleCopy = async (e: React.MouseEvent) => {
+  const button = (e.target as HTMLElement).closest(".code-copy");
+  const code = button?.nextElementSibling as HTMLElement | null;
+  if (!button || !code) return;
+  try {
+    await navigator.clipboard.writeText(code.innerText);
+    button.textContent = "Copied";
+  } catch {
+    button.textContent = "Copy failed";
+  }
+  setTimeout(() => (button.textContent = "Copy"), 2000);
+};
+
+export const Articles = ({ post, recentPosts }: any) => {
+  const [origin, setOrigin] = useState("");
+  useEffect(() => setOrigin(window.location.origin), []);
+
+  const { content, toc } = useMemo(
+    () => prepareArticle(post.content?.html ?? ""),
+    [post.content?.html]
+  );
+  // React re-applies innerHTML when this object changes, which would undo the
+  // "Copied" label, so keep it stable.
+  const articleHtml = useMemo(() => ({ __html: content }), [content]);
+
+  const topic = getTopic(post);
+  // Some posts use whole questions as tags; those are for search engines.
+  const tags: string[] = (post.tags ?? [])
+    .filter((tag: string) => tag.trim() && tag.length <= 24)
+    .slice(0, 6);
+  const cover = post.coverImage;
 
   return (
     <>
       <Head>
-        <title>{post.seo?.title}</title>
+        <title>{post.seo?.title || post.title}</title>
         <meta name="description" content={post.seo?.description} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -115,80 +151,125 @@ export const Articles = ({ post }: any) => {
         <meta name="author" content={post.author.name} />
         <meta name="twitter:creator" content="@chipuikasar" />
       </Head>
-      <main className={styles.container}>
-        <nav>
-          <div className={styles.author}>
-            <div className={styles.author}>
-              <Image
-                aria-label={post.author?.name}
-                src={post.author.picture?.url}
-                alt={post.author?.name}
-                className={styles.author_image}
-                width={10}
-                height={10}
-              />
-              <span className={styles.author_name}>
-                &nbsp; {post.author.name}, &nbsp;
-              </span>
+      <main>
+        <article>
+          <div className={styles.progress} aria-hidden="true" />
+          <header className={`wrap ${styles.header}`}>
+            <div className={styles.heading}>
+              <Link href="/blog" className={styles.back}>
+                <ArrowLeft /> All posts
+              </Link>
+              <h1>{post.title}</h1>
+              {post.excerpt && <p className={styles.lede}>{post.excerpt}</p>}
+              <div className={styles.meta}>
+                <div className={styles.author}>
+                  {post.author?.picture?.url && (
+                    <Image
+                      src={post.author.picture.url}
+                      alt=""
+                      className={styles.author_image}
+                      width={44}
+                      height={44}
+                    />
+                  )}
+                  <div>
+                    <div className={styles.author_name}>
+                      {post.author?.name}
+                    </div>
+                    <div className={styles.details}>
+                      <time dateTime={post.date} suppressHydrationWarning>
+                        {formatDate(new Date(post.date))}
+                      </time>
+                      <span>{getReadingTime(post.content?.html)}</span>
+                      <Link href={`/blog?topic=${topic.id}`}>
+                        {topic.label}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+                <RWebShare
+                  data={{
+                    text: post.title,
+                    url: `${origin}/blog/posts/${post.slug}`,
+                    title: "Share this content",
+                  }}
+                  sites={[
+                    "facebook",
+                    "twitter",
+                    "reddit",
+                    "whatsapp",
+                    "telegram",
+                    "linkedin",
+                    "mail",
+                  ]}
+                >
+                  <button
+                    type="button"
+                    className={`btn btn-ghost ${styles.share}`}
+                  >
+                    <ShareIcon /> Share
+                  </button>
+                </RWebShare>
+              </div>
             </div>
-            <ul>
-              <li>
-                <span>
-                  {formatDate(new Date(post.date))},{" "}
-                  {getReadingTime(post.content?.html)}
-                </span>
-              </li>
-            </ul>
+            {cover?.url && (
+              <Image
+                src={cover.url}
+                alt=""
+                className={styles.banner_image}
+                width={cover.width || 1200}
+                height={cover.height || 675}
+                sizes="(max-width: 900px) 92vw, 520px"
+                priority
+              />
+            )}
+          </header>
+
+          <div className={`wrap ${styles.body}`}>
+            {toc.length > 2 && (
+              <nav className={styles.toc} aria-label="On this page">
+                <h2>On this page</h2>
+                <ol>
+                  {toc.map(({ id, text }) => (
+                    <li key={id}>
+                      <a href={`#${id}`}>{text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <div className={styles.content}>
+              <div
+                dangerouslySetInnerHTML={articleHtml}
+                className={styles.description}
+                id="mainContent"
+                onClick={handleCopy}
+              ></div>
+              {tags.length > 0 && (
+                <ul className={styles.tags} aria-label="Tags">
+                  {tags.map((tag) => (
+                    <li key={tag}>
+                      <Link href={`/blog?q=${encodeURIComponent(tag)}`}>
+                        {tag}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
+        </article>
 
-          <RWebShare
-            data={{
-              text: post.title,
-              url: url + `/blog/posts/${post.slug}`,
-              title: "Share this content",
-            }}
-            sites={[
-              "facebook",
-              "twitter",
-              "reddit",
-              "whatsapp",
-              "telegram",
-              "linkedin",
-              "mail",
-            ]}
-            onClick={() => console.log("shared successfully!")}
-          >
-            <span className={styles.share_icon}>
-              <li></li>
-              <li></li>
-              <li></li>
-            </span>
-          </RWebShare>
-        </nav>
-
-        <h2>{post.title}</h2>
-        <Image
-          aria-label={post.title}
-          src={post.coverImage?.url}
-          alt={post.title}
-          className={styles.banner_image}
-          width={300}
-          height={300}
-        />
-        <div
-          dangerouslySetInnerHTML={{ __html: post.content.html }}
-          className={styles.description}
-          id="mainContent"
-        ></div>
-        <hr style={{ marginTop: "30px" }} />
+        <section className={styles.recent_post}>
+          <div className="wrap">
+            <div className={styles.recent_heading}>
+              <h2 className="display">Recent posts</h2>
+              <Link href="/blog">See all posts</Link>
+            </div>
+            <BlogCard data={recentPosts} />
+          </div>
+        </section>
       </main>
-      <div className={styles.recent_post}>
-        <nav>
-          <h2>Recent Posts</h2>
-          <Link href={"/blog"}>See All</Link>
-        </nav>
-        <BlogCard data={recentPosts} parent="slug" />
-      </div>
     </>
   );
 };

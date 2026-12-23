@@ -37,9 +37,12 @@ function Contact() {
         <meta name="author" content="Chipui Kasar" />
         <meta name="twitter:creator" content="@chipuikasar" />
       </Head>
-      <main className={styles.container}>
-        <Contactform />
-        <Contactshowcase />
+      <main className={`wrap ${styles.container}`}>
+        <h1 className="display">Contact me here</h1>
+        <div className={styles.columns}>
+          <Contactform />
+          <Contactshowcase />
+        </div>
       </main>
     </>
   );

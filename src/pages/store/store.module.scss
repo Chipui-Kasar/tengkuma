@@ -1,0 +1,22 @@
+.store {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--section);
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+  }
+}
+
+.note {
+  max-width: 62ch;
+  margin-block: 1.25rem clamp(2rem, 4vw, 3rem);
+  color: var(--muted);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}

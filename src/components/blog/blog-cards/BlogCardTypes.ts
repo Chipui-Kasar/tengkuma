@@ -4,16 +4,6 @@ export interface BlogCardTypes {
   slug: any;
   excerpt: string;
   date: any;
-  coverImage: { url: any };
-  seo: { keywords: any[] };
-  tags: any;
-  author: {
-    name: any;
-    picture: {
-      url: any;
-    };
-  };
-  content: {
-    html: any;
-  };
+  coverImage: { url: any; width?: number; height?: number } | null;
+  tags: string[] | null;
 }

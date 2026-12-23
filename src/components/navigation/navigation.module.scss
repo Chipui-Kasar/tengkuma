@@ -1,0 +1,152 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-height);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* logo.png is white line art; used as a mask it takes the text colour,
+   so it shows on light and dark backgrounds */
+.badge {
+  width: 2.875rem;
+  height: 2.875rem;
+  background: currentColor;
+  mask: url("/logo.png") center / contain no-repeat;
+}
+
+.name {
+  font-size: 1.625rem;
+}
+
+.menu {
+  margin-left: auto;
+
+  ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    color: var(--muted);
+    font-weight: 500;
+    transition: color 0.2s var(--ease);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 1rem 0.35rem;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease);
+    }
+
+    &:hover,
+    &[aria-current] {
+      color: var(--text);
+    }
+
+    &[aria-current]::after {
+      transform: none;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hamburger {
+  display: none;
+  place-content: center;
+  gap: 0.45rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+
+  span {
+    width: 1.2rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.25s var(--ease);
+  }
+
+  &.active span:first-child {
+    transform: translateY(calc(0.225rem + 1px)) rotate(45deg);
+  }
+
+  &.active span:last-child {
+    transform: translateY(calc(-0.225rem - 1px)) rotate(-45deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .hamburger {
+    display: grid;
+  }
+
+  .menu {
+    position: fixed;
+    inset: calc(var(--header-height) + 1px) 0 0;
+    padding: 1.5rem var(--gutter);
+    overflow-y: auto;
+    background: var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s var(--ease), visibility 0.2s;
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    ul {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    a {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      font-size: 2.75rem;
+      font-stretch: 68%;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+
+      &::after {
+        display: none;
+      }
+
+      &[aria-current] {
+        color: var(--accent-text);
+      }
+    }
+  }
+}

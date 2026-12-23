@@ -4,23 +4,26 @@ import styles from "./profilesection.module.scss";
 
 function Profilesection() {
   return (
-    <div className={styles.container}>
-      <div className={styles.profile_title}>
-        <h1>
-          Shop From your favourite site and order with my account! Get unlimited
-          cashback / Get the product at a lower price
-        </h1>
-      </div>
+    <section className={`wrap ${styles.container}`}>
+      <h1 className={styles.profile_title}>
+        <span className="display">
+          Shop from your favourite site and order with my account!
+        </span>
+        <span className={styles.offer}>
+          Get unlimited cashback / Get the product at a lower price
+        </span>
+      </h1>
       <div className={styles.profile_image}>
         <Image
-          aria-label="Chipui Kasar"
           src={"/author.png"}
-          alt="Chipui Kasar"
-          width={200}
-          height={200}
+          alt=""
+          width={420}
+          height={420}
+          sizes="(max-width: 860px) 60vw, 420px"
+          priority
         />
       </div>
-    </div>
+    </section>
   );
 }
 

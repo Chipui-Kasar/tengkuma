@@ -1,17 +1,11 @@
 import Head from "next/head";
-import { Inter } from "next/font/google";
 import { BlogCardTypes } from "@/components/blog/blog-cards/BlogCardTypes";
-import BlogCard from "@/components/blog/blog-cards/BlogCard";
-import Blogbanner from "@/components/blog/blog-banner/blogbanner";
+import BlogExplorer from "@/components/blog/blog-explorer/blogexplorer";
 import styles from "./blog.module.scss";
 import { getAllPosts } from "@/service/service";
-const inter = Inter({ subsets: ["latin"] });
 
 export const getStaticProps = async () => {
-  const posts: any = await getAllPosts();
-
-  // const { posts } = await graphcms.request(QUERY);
-  posts.key = posts.id;
+  const posts: BlogCardTypes[] = await getAllPosts();
 
   return {
     props: {
@@ -20,7 +14,7 @@ export const getStaticProps = async () => {
     revalidate: 10,
   };
 };
-export default function Blog({ posts }: any) {
+export default function Blog({ posts }: { posts: BlogCardTypes[] }) {
   return (
     <>
       <Head>
@@ -55,14 +49,9 @@ export default function Blog({ posts }: any) {
         <meta name="twitter:creator" content="@chipuikasar" />
       </Head>
 
-      <main className={`${styles.blog_container}`}>
-        {posts.slice(0, 1).map((item: BlogCardTypes, key: any) => {
-          return <Blogbanner {...item} key={key} />;
-        })}
-        <nav>
-          <h2>All Posts</h2>
-        </nav>
-        <BlogCard data={posts} parent="main" />
+      <main className={`wrap ${styles.blog_container}`}>
+        <h1 className="display">All the tips in one place</h1>
+        <BlogExplorer posts={posts} />
       </main>
     </>
   );

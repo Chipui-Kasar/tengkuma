@@ -1,68 +1,68 @@
 .contact_form {
-  width: 50%;
-  margin: 0 auto;
-  padding: 20px;
-  background-color: aliceblue;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--surface);
+}
 
-  h2 {
-    font-size: 2.5rem;
-    text-align: center;
-    margin-bottom: 20px;
-    color: rgb(178, 54, 61);
-  }
-  .form_container {
-    display: flex;
-    .form_group {
-      width: 50%;
-      margin-bottom: 20px;
+.wide {
+  grid-column: 1 / -1;
+}
 
-      label {
-        color: #000;
-        display: block;
-        margin-bottom: 5px;
-      }
+.form_group {
+  label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-weight: 600;
 
-      input[type="text"],
-      input[type="email"],
-      input[type="number"],
-      textarea {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        font-size: 1rem;
-      }
+    span {
+      color: var(--muted);
+      font-weight: 400;
     }
   }
-  button[type="submit"] {
+
+  input,
+  textarea {
+    display: block;
     width: 100%;
-    padding: 10px;
-    background-color: #007bff;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+    transition: border-color 0.2s var(--ease);
 
     &:hover {
-      background-color: #0062cc;
+      border-color: var(--text);
     }
   }
-}
-@media screen and (max-width: 768px) {
-  .contact_form {
-    width: 100%;
-    .form_container {
-      flex-wrap: nowrap;
-      .form_group {
-        width: 50%;
-        margin-bottom: 0;
 
-        &:last-of-type {
-          margin-right: 0;
-        }
-      }
-    }
+  textarea {
+    resize: vertical;
+  }
+}
+
+.submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+
+  p {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact_form {
+    grid-template-columns: 1fr;
+  }
+
+  .submit button {
+    width: 100%;
   }
 }

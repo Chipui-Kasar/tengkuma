@@ -43,6 +43,24 @@ export default class MyDocument extends Document {
           />
         </Head>
         <body>
+          {/* Set the theme before first paint so the page never flashes */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+              (function(){
+                var saved=null;
+                try{saved=localStorage.getItem("theme")}catch(e){}
+                var dark=matchMedia("(prefers-color-scheme: dark)");
+                function apply(){document.documentElement.dataset.theme=saved||(dark.matches?"dark":"light")}
+                apply();
+                dark.addEventListener("change",function(){
+                  try{saved=localStorage.getItem("theme")}catch(e){}
+                  apply();
+                });
+              })();
+            `,
+            }}
+          />
           <Main />
           <NextScript />
         </body>

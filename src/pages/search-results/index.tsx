@@ -1,8 +1,11 @@
 import React from "react";
-import styles from "@/styles/Home.module.css";
 
 function SearchResult() {
-  return <div className={styles.main}>Search Result</div>;
+  return (
+    <main className="wrap" style={{ paddingBlock: "4rem" }}>
+      Search Result
+    </main>
+  );
 }
 
 export default SearchResult;

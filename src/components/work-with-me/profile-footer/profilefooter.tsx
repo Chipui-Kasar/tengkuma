@@ -3,15 +3,14 @@ import React from "react";
 import styles from "./profilefooter.module.scss";
 function Profilefooter() {
   return (
-    <div className={styles.container}>
-      <div className={styles.title}>
-        I&apos;d Love to Hear From You.
-        <br /> Here&apos;s How You Can Reach Me
+    <section className={styles.container}>
+      <div className={`wrap ${styles.inner}`}>
+        <h2 className="display">I&apos;d love to hear from you</h2>
+        <Link href="/contact" className={styles.button}>
+          Get in touch
+        </Link>
       </div>
-      <button>
-        <Link href="/contact">Get In Touch</Link>
-      </button>
-    </div>
+    </section>
   );
 }
 

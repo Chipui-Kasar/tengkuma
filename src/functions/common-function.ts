@@ -19,13 +19,15 @@ export const formatDate = (date: any) => {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: "UTC", // CMS dates have no time; UTC keeps server and client equal
   };
   return date.toLocaleDateString("en-US", options);
 };
 
 export const getReadingTime = (text: any) => {
   const wordsPerMinute = 200; // Change this to adjust reading speed
-  const wordCount = text?.trim()?.split(/\s+/g)?.length;
+  const plainText = (text ?? "").replace(/<[^>]+>/g, " ").trim();
+  const wordCount = plainText.split(/\s+/g).length;
   const readingTimeMinutes = wordCount / wordsPerMinute;
   const readingTime = Math.ceil(readingTimeMinutes);
   return `${readingTime} min read`;
