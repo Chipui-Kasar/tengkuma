@@ -8,7 +8,7 @@ import styles from "./store.module.scss";
 
 export const getStaticProps = async () => ({
   props: { products: await getProducts() },
-  revalidate: 60,
+  revalidate: 3000,
 });
 
 function Store({ products }: { products: ProductTypes[] }) {

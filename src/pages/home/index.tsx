@@ -31,7 +31,7 @@ export const getStaticProps = async () => {
         })),
       topics: countTopics(posts),
     },
-    revalidate: 60,
+    revalidate: 3000,
   };
 };
 

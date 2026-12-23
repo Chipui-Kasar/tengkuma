@@ -80,7 +80,7 @@ export async function getStaticProps({ params }: any) {
   const slug = params.slug;
   const { post, recentPosts } = await graphcms.request(QUERY, { slug });
   if (!post) {
-    return { notFound: true, revalidate: 10 };
+    return { notFound: true, revalidate: 3000 };
   }
   return {
     props: {
